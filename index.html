@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Nina’s Day Spa & Acupuncture</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Roboto&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- AOS Animations -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+
+  <style>
+    /* Reset & base styles */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Roboto', sans-serif; background: #faf9f6; color: #333; scroll-behavior: smooth; }
+    h1, h2 { font-family: 'Playfair Display', serif; color: #2e2e2e; }
+    a { text-decoration: none; color: inherit; }
+
+    /* Navbar */
+    nav { position: fixed; top: 0; width: 100%; background: rgba(255,255,255,0.92); backdrop-filter: blur(6px);
+          display: flex; justify-content: center; gap: 30px; padding: 14px 18px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); z-index: 1000; }
+    nav a { font-weight: 600; color: #3b3b3b; }
+    nav a:hover { color: #8fb9a8; }
+
+    /* Warm & soothing animated gradient header + subtle texture */
+    @keyframes gradientMove { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+    .header-animated {
+      background: linear-gradient(270deg, #e6d5c3, #d7bfae, #b7d3c6, #f3e1d0);
+      background-size: 800% 800%;
+      animation: gradientMove 18s ease infinite;
+      position: relative; text-align: center; padding: 120px 20px 84px; color: #2f3e3e;
+    }
+    .header-animated::before {
+      content: ""; position: absolute; inset: 0;
+      background: url('https://www.transparenttextures.com/patterns/white-paper.png');
+      opacity: 0.2; pointer-events: none;
+    }
+    .header-animated h1 { font-size: 3.6rem; margin-bottom: 10px; letter-spacing: 0.5px; }
+    .header-animated p { font-size: 1.15rem; }
+
+    /* Hero Section (short with parallax) */
+    .hero { position: relative; height: 56vh; background: url('https://images.unsplash.com/photo-1556228720-84d0c1e81b48?auto=format&fit=crop&w=1470&q=80') center/cover fixed;
+             display: flex; align-items: center; justify-content: center; text-align: center; color: #fff; }
+    .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.25), rgba(161,203,191,0.4)); }
+    .hero-content { position: relative; z-index: 1; }
+    .hero h1 { font-size: 2.6rem; text-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+    .hero p { margin-top: 10px; font-size: 1.05rem; }
+
+    /* Shimmer Button */
+    @keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+    .btn-primary {
+      margin-top: 20px; padding: 12px 30px; border: none; border-radius: 28px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.85), rgba(255,255,255,1));
+      background-size: 200% 100%; color: #2f3e3e; font-weight: 700; cursor: pointer;
+      animation: shimmer 3s infinite linear; box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    }
+    .btn-primary:hover { transform: translateY(-2px); }
+
+    /* Sections */
+    section { padding: 100px 20px; max-width: 1150px; margin: 0 auto; }
+    .muted-bg { background: #f7f1ea; }
+    .card { background: #fff; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); overflow: hidden; }
+
+    /* About */
+    .about-wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 32px; align-items: center; }
+    .about-img { width: 100%; border-radius: 16px; box-shadow: 0 12px 26px rgba(0,0,0,0.10); }
+    .lead { color: #4a5b56; }
+
+    /* Image Divider (parallax background using your uploaded image) */
+    .image-divider { height: 40vh; background: url('images/3286114.jpg') center/cover fixed; position: relative; }
+    .image-divider::after { content:''; position:absolute; inset:0; background: rgba(255,255,255,0.15); }
+
+    /* Services */
+    .services h2 { margin-bottom: 14px; }
+    .services .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 26px; margin-top: 24px; }
+    .service { padding: 24px; border-radius: 16px; background: #fff; box-shadow: 0 10px 24px rgba(0,0,0,0.07); transition: transform .2s ease; }
+    .service:hover { transform: translateY(-6px); }
+    .service i { font-size: 2rem; color: #8fb9a8; }
+    .service h3 { margin: 12px 0 6px; }
+    .service p { color: #56625d; }
+    .thumb { margin-top: 14px; width: 100%; height: 150px; object-fit: cover; border-radius: 12px; box-shadow: 0 8px 18px rgba(0,0,0,0.06); }
+
+    /* Video */
+    .video-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; border-radius: 16px; box-shadow: 0 12px 30px rgba(0,0,0,0.1); }
+    .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+
+    /* Products strip with image */
+    .products .strip { display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; align-items: center; }
+    .products .strip img { width: 100%; border-radius: 16px; box-shadow: 0 10px 26px rgba(0,0,0,0.1); }
+
+    /* Contact with side image */
+    .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; }
+    .contact-img { width: 100%; border-radius: 16px; box-shadow: 0 12px 26px rgba(0,0,0,0.10); }
+
+    /* Footer */
+    footer { text-align: center; padding: 50px 20px; background: #efe9e2; color: #4d4d4d; }
+
+    /* Reduced motion preference */
+    @media (prefers-reduced-motion: reduce) {{ *, .header-animated {{ animation: none !important; }} }}
+    @media (max-width: 900px) { .about-wrap, .products .strip, .contact-wrap { grid-template-columns: 1fr; } }
+  
+    /* Animated site background (warm & soothing) */
+    body {
+      background: linear-gradient(120deg, #f6ece3, #f1dfcf, #e5d6c8, #d9e7df);
+      background-size: 400% 400%;
+      animation: siteGradientShift 28s ease infinite;
+      position: relative;
+    }
+    @keyframes siteGradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Warm leaf borders on both sides */
+    .leaf-border {
+      position: fixed;
+      top: 0; bottom: 0;
+      width: 80px;
+      pointer-events: none;
+      opacity: 0.42;
+      z-index: 0;
+      background-size: 64px 140px;
+      background-repeat: repeat-y;
+      filter: saturate(1.05);
+    }
+    .leaf-left { left: 0; }
+    .leaf-right { right: 0; transform: scaleX(-1); }
+
+    /* Subtle repeating leaf SVG pattern via data URI */
+    
+    .leaf-border {
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='160' viewBox='0 0 80 160'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='%23d3b08d'/><stop offset='100%' stop-color='%238eb9a8'/></linearGradient></defs><rect width='80' height='160' fill='none'/><g opacity='0.95'><path d='M40 0 C42 20, 38 40, 40 60 C42 80, 38 100, 40 120 C41 130, 39 140, 40 160' stroke='%23a98f76' stroke-width='2' fill='none'/> <g><path d='M42 18 c-8 2 -12 6 -14 12 c6 -2 10 0 14 6 c2 -6 4 -12 0 -18z' fill='url(%23g)' opacity='0.9'/></g><g><path d='M38 52 c-10 3 -15 7 -18 14 c7 -3 11 -1 18 5 c2 -7 3 -13 0 -19z' fill='url(%23g)' opacity='0.9'/></g><g><path d='M43 88 c-9 2 -13 6 -16 12 c6 -2 10 0 16 5 c1 -6 2 -12 0 -17z' fill='url(%23g)' opacity='0.9'/></g><g><path d='M37 120 c-8 2 -12 6 -14 12 c5 -2 9 0 14 6 c2 -6 3 -11 0 -18z' fill='url(%23g)' opacity='0.9'/></g></g></svg>");
+    }
+
+
+    /* Ensure main content stacks above borders */
+    nav, header, section, footer { position: relative; z-index: 1; }
+
+    /* Page gutters so content doesn't clash with borders */
+    @media (min-width: 900px) {
+      body { padding-left: 64px; padding-right: 64px; }
+    }
+
+  
+  /* Soft backdrop on content sections for readability */
+  section.card, section.muted-bg, section.services, section.products, section.ask, section.contact, section.about {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(2px);
+    border-radius: 16px;
+  }
+
+  
+    /* Falling leaves animation */
+    @keyframes fall {
+      0% { transform: translateY(-10%) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0.8; }
+    }
+    .leaf {
+      position: fixed;
+      top: -50px;
+      width: 40px;
+      height: 40px;
+      background-size: contain;
+      background-repeat: no-repeat;
+      opacity: 0.85;
+      z-index: 0;
+      animation: fall linear infinite;
+    }
+
+  
+    /* Falling leaves layer */
+    .leaf-fall {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .leaf-fall .leaf {
+      position: absolute;
+      top: -10vh;
+      left: calc(var(--x) * 1%);
+      width: calc(24px * var(--s));
+      height: calc(24px * var(--s));
+      background-repeat: no-repeat;
+      background-size: contain;
+      opacity: 0.75;
+      animation: leafFall linear infinite;
+      animation-duration: var(--d);
+      animation-delay: var(--delay, 0s);
+      filter: drop-shadow(0 4px 6px rgba(0,0,0,0.12));
+    }
+    /* Two leaf styles for variation */
+    .leaf.style-a {
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='lg' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='%23caa884'/><stop offset='100%' stop-color='%2389b7a6'/></linearGradient></defs><path d='M32 4c10 4 20 12 24 22s-1 22-14 28-26 1-30-10 4-28 20-40z' fill='url(%23lg)'/><path d='M32 8c2 8 2 16-2 26s-8 16-8 16' stroke='%23907b68' stroke-width='2' fill='none'/></svg>");
+    }
+    .leaf.style-b {
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><linearGradient id='lg2' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='%23e1b996'/><stop offset='100%' stop-color='%2399c3b3'/></linearGradient></defs><path d='M12 24c8-10 22-14 34-8s16 18 8 30-22 14-34 8S4 36 12 24z' fill='url(%23lg2)'/><path d='M16 28c10 6 20 10 32 10' stroke='%23907b68' stroke-width='2' fill='none'/></svg>");
+    }
+    @keyframes leafFall {
+      0% {
+        transform: translate3d(0, -10vh, 0) rotate(0deg);
+      }
+      50% {
+        transform: translate3d(8px, 50vh, 0) rotate(120deg);
+      }
+      100% {
+        transform: translate3d(-8px, 110vh, 0) rotate(260deg);
+      }
+    }
+    /* Respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .leaf-fall .leaf { animation: none; }
+    }
+
+  </style>
+</head>
+
+<body>
+  <div class="leaf-border leaf-left"></div>
+  <div class="leaf-border leaf-right"></div>
+  <div class="leaf-fall">
+    <!-- Scatter of leaves with custom positions/durations/delays -->
+    <span class="leaf style-a" style="--x: 5;  --d: 18s; --s: 1.0; --delay: 0s"></span>
+    <span class="leaf style-b" style="--x: 15; --d: 22s; --s: 0.9; --delay: 2s"></span>
+    <span class="leaf style-a" style="--x: 25; --d: 26s; --s: 1.1; --delay: 4s"></span>
+    <span class="leaf style-b" style="--x: 35; --d: 20s; --s: 0.8; --delay: 1s"></span>
+    <span class="leaf style-a" style="--x: 45; --d: 24s; --s: 1.0; --delay: 3s"></span>
+    <span class="leaf style-b" style="--x: 55; --d: 28s; --s: 1.2; --delay: 0.5s"></span>
+    <span class="leaf style-a" style="--x: 65; --d: 19s; --s: 0.9; --delay: 2.5s"></span>
+    <span class="leaf style-b" style="--x: 75; --d: 23s; --s: 1.0; --delay: 1.5s"></span>
+    <span class="leaf style-a" style="--x: 85; --d: 27s; --s: 1.1; --delay: 3.5s"></span>
+    <span class="leaf style-b" style="--x: 95; --d: 21s; --s: 0.85; --delay: 0.8s"></span>
+  </div>
+
+  <!-- Navigation -->
+  <nav>
+    <a href="#header">Home</a>
+    <a href="#about">About</a>
+    <a href="#video-tour">Video Tour</a>
+    <a href="#services">Services</a>
+    <a href="#acupuncture">Acupuncture</a>
+    <a href="#products">Products</a>
+    <a href="#ask">Ask Yen</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <!-- Header with Animated Gradient -->
+  <header id="header" class="header-animated">
+    <h1>Nina’s Day Spa & Acupuncture</h1>
+    <p>Relax • Rejuvenate • Renew</p>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" data-aos="fade-in">
+    <div class="hero-content">
+      <h1>Experience Tranquility</h1>
+      <p>Personalized spa & holistic healing services tailored for you</p>
+      <button class="btn-primary" onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">Discover More</button>
+    </div>
+  </section>
+
+  <!-- About Section (with your image) -->
+  <section class="muted-bg" id="about" data-aos="fade-up">
+    <div class="about-wrap">
+      <div>
+        <h2>About Nina’s</h2>
+        <p class="lead"><strong>7423 Burnet Rd, Austin, TX 78757 • (512) 450‑1595</strong><br>
+        Mon–Tue: 10 AM–5 PM • Wed–Sat: 10 AM–6:30 PM • After‑hours by appointment • Closed Sundays</p>
+        <p>Since 1994, Nina’s has served Austin with exceptional skin, nail, body, and Traditional Chinese Medicine therapies. Mimi and Yen—a family‑run duo—offer treatments like microdermabrasion, glycolic peels, waxing, permanent makeup, eyelash services, and more at affordable prices.</p>
+      </div>
+      <img class="about-img" src="images/3726067_orig.jpg" alt="Nina's Day Spa interior" loading="lazy">
+    </div>
+  </section>
+
+  <!-- Video Tour Section -->
+  <section class="card" id="video-tour" data-aos="fade-up">
+    <div style="padding: 28px;">
+      <h2>Video Tour</h2>
+      <div class="video-container" style="margin-top: 16px;">
+        <iframe src="https://www.youtube.com/embed/Jn2dqiHiBFk" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section with sparse thumbnails -->
+  <section class="services" id="services" data-aos="fade-up">
+    <h2>Our Services</h2>
+    <div class="grid">
+      <div class="service">
+        <i class="fa-solid fa-hand-sparkles"></i>
+        <h3>Nails</h3>
+        <p>European spa manicures and pampering pedicures for healthy, beautiful hands and feet.</p>
+        <img class="thumb" src="images/images.jpeg" alt="Nail service" loading="lazy">
+      </div>
+      <div class="service">
+        <i class="fa-solid fa-spa"></i>
+        <h3>Waxing</h3>
+        <p>Gentle, precise waxing: leg, bikini, Brazilian, lip, chin, and eyebrow shaping.</p>
+        <img class="thumb" src="images/801065.jpg" alt="Waxing service" loading="lazy">
+      </div>
+      <div class="service">
+        <i class="fa-solid fa-spray-can-sparkles"></i>
+        <h3>Peels & Microderm</h3>
+        <p>Glycolic peels and microdermabrasion to refine texture and brighten tone.</p>
+      </div>
+      <div class="service">
+        <i class="fa-solid fa-eye"></i>
+        <h3>Lashes & Makeup</h3>
+        <p>Temporary lashes, individual permed lashes, and professional permanent makeup.</p>
+      </div>
+      <div class="service">
+        <i class="fa-solid fa-leaf"></i>
+        <h3>Body & Massage</h3>
+        <p>Relaxing body treatments and spa massages tailored to your needs.</p>
+      </div>
+      <div class="service">
+        <i class="fa-solid fa-bolt"></i>
+        <h3>Electrolysis</h3>
+        <p>Permanent hair removal services performed with care and precision.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Acupuncture Section -->
+  <section class="muted-bg" id="acupuncture" data-aos="fade-up">
+    <h2>Acupuncture – Consultation with Yen</h2>
+    <p style="max-width: 850px; margin: 12px auto; color:#45524d;">
+      Acupuncture uses ultra‑fine needles to stimulate strategic points, helping rebalance qi and encourage natural healing responses.
+      Yen provides acupuncture by appointment and can advise on herbal remedies via Ask Yen.
+    </p>
+  </section>
+
+  <!-- Products Section with your product/retail image -->
+  <section class="products" id="products" data-aos="fade-up">
+    <div class="strip">
+      <div>
+        <h2>Featured Products</h2>
+        <p style="margin-top: 10px; color:#4a5b56;">
+          We proudly carry <strong>Yon‑Ka of Paris</strong> — indulgent face and body care to extend your spa results at home.
+          Ask us which routine best fits your skin goals.
+        </p>
+      </div>
+      <img src="images/480788732_1178373067630636_5772464605555552022_n.jpg" alt="Spa retail products" loading="lazy">
+    </div>
+  </section>
+
+  <!-- Ask Yen Section -->
+  <section class="ask muted-bg" id="ask" data-aos="fade-up">
+    <h2>Ask Yen</h2>
+    <p style="max-width: 850px; margin: 12px auto; color:#45524d;">
+      Curious about herbs, holistic wellness, or natural approaches? <strong>Yen K. Siu</strong>, a multi‑generational Chinese herbalist,
+      welcomes your questions and responds within five business days.
+    </p>
+    <p><em>Educational purposes only; not medical advice. Please consult your healthcare provider for medical concerns.</em></p>
+  </section>
+
+  <!-- Contact Section with side photo -->
+  <section class="contact" id="contact" data-aos="fade-up">
+    <div class="contact-wrap">
+      <div>
+        <h2>Contact & Location</h2>
+        <p><strong>7423 Burnet Rd, Austin, TX 78757</strong></p>
+        <p>Phone: (512) 450‑1595</p>
+        <p>Hours: Mon–Tue 10 AM–5 PM • Wed–Sat 10 AM–6:30 PM • After‑hours by appointment • Closed Sundays</p>
+      </div>
+      <img class="contact-img" src="images/465884922_17859389421294384_2119875724037038444_n.jpg" alt="Relaxing spa ambience" loading="lazy">
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 Nina’s Day Spa & Acupuncture — All Rights Reserved.
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script> AOS.init({ duration: 900, once: true }); </script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const leafImages = [
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/Leaf_icon_01.svg/64px-Leaf_icon_01.svg.png",
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/Maple_Leaf.svg/64px-Maple_Leaf.svg.png",
+        "https://upload.wikimedia.org/wikipedia/commons/thumb/8/84/Olive_leaf.svg/64px-Olive_leaf.svg.png"
+      ];
+      for (let i = 0; i < 15; i++) {
+        const leaf = document.createElement('div');
+        leaf.className = 'leaf';
+        leaf.style.left = Math.random() * 100 + 'vw';
+        leaf.style.animationDuration = (10 + Math.random() * 10) + 's';
+        leaf.style.animationDelay = (Math.random() * 5) + 's';
+        leaf.style.backgroundImage = `url(${leafImages[Math.floor(Math.random() * leafImages.length)]})`;
+        document.body.appendChild(leaf);
+      }
+    });
+  </script>
+
+</body>
+</html>
